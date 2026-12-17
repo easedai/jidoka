@@ -817,8 +817,8 @@ const template = Template().fromImage('ghcr.io/leonberner/jidoka-runner:latest')
 await Template.build(template, 'jidoka-runner', { cpuCount: 2, memoryMB: 4096 })
 ```
 
-The template sets each sandbox's CPUs and memory. Jidoka has not yet built this template or run
-a job against real E2B. Treat these steps as a starting point.
+The template sets each sandbox's CPUs and memory. A template built from the published Linux
+amd64 runner image completed the shell report check below on a self-hosted E2B deployment.
 
 To check your template before starting a runner, set `E2B_API_KEY` on the host and run:
 
