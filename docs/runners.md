@@ -820,6 +820,17 @@ await Template.build(template, 'jidoka-runner', { cpuCount: 2, memoryMB: 4096 })
 The template sets each sandbox's CPUs and memory. Jidoka has not yet built this template or run
 a job against real E2B. Treat these steps as a starting point.
 
+To check your template before starting a runner, set `E2B_API_KEY` on the host and run:
+
+```sh
+JIDOKA_TEST_E2B_TEMPLATE=jidoka-runner go test ./internal/e2brunner -run '^TestReportOnRealE2B$' -count=1 -v
+```
+
+The test creates a sandbox, runs a shell step, checks its streamed output and report, and checks
+that the sandbox is gone. It uses a dummy forge token. For a self-hosted E2B installation, set
+`JIDOKA_TEST_E2B_API_URL` and `JIDOKA_TEST_E2B_SANDBOX_URL` to your runner's `api_url` and
+`sandbox_url`.
+
 Then check the runner and start it:
 
 ```sh
